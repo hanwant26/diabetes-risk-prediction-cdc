@@ -1,0 +1,128 @@
+{
+  "project_title": "Diabetes Risk Prediction using CDC Health Indicators",
+  "author": "Hanwant Singh",
+  "dataset": {
+    "rows": 253680,
+    "source_columns": 23,
+    "model_features": 21,
+    "positive_records": 35346,
+    "negative_records": 218334,
+    "positive_prevalence_percent": 13.9,
+    "source_url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+    "doi": "10.24432/C53919",
+    "underlying_source": "CDC 2014 Behavioral Risk Factor Surveillance System"
+  },
+  "quality": {
+    "rows": 253680,
+    "source_columns": 23,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "target_values": [
+      0,
+      1
+    ]
+  },
+  "splits": {
+    "training_rows": 177576,
+    "validation_rows": 38052,
+    "test_rows": 38052,
+    "method": "70% train, 15% validation, 15% test; stratified; random_state=42"
+  },
+  "eda": {
+    "youngest_age_group_prevalence_percent": 1.4,
+    "highest_age_group": "70-74",
+    "highest_age_prevalence_percent": 21.8,
+    "healthy_bmi_prevalence_percent": 5.7,
+    "obesity_iii_prevalence_percent": 33.5,
+    "excellent_health_prevalence_percent": 2.5,
+    "poor_health_prevalence_percent": 37.9,
+    "high_bp_present_prevalence_percent": 24.4,
+    "high_bp_absent_prevalence_percent": 6.0,
+    "difficulty_walking_present_prevalence_percent": 30.7,
+    "difficulty_walking_absent_prevalence_percent": 10.5
+  },
+  "modeling": {
+    "selection_metric": "Validation precision-recall AUC",
+    "best_model": "HistGradientBoosting",
+    "decision_threshold": 0.5,
+    "validation_results": [
+      {
+        "model": "HistGradientBoosting",
+        "accuracy": 0.7174,
+        "balanced_accuracy": 0.7498,
+        "precision": 0.3036,
+        "recall": 0.7946,
+        "f1": 0.4394,
+        "roc_auc": 0.8282,
+        "pr_auc": 0.4257
+      },
+      {
+        "model": "Random Forest",
+        "accuracy": 0.7377,
+        "balanced_accuracy": 0.7464,
+        "precision": 0.3161,
+        "recall": 0.7584,
+        "f1": 0.4462,
+        "roc_auc": 0.8251,
+        "pr_auc": 0.423
+      },
+      {
+        "model": "Logistic Regression",
+        "accuracy": 0.7302,
+        "balanced_accuracy": 0.7431,
+        "precision": 0.3096,
+        "recall": 0.761,
+        "f1": 0.4401,
+        "roc_auc": 0.8215,
+        "pr_auc": 0.402
+      },
+      {
+        "model": "Decision Tree",
+        "accuracy": 0.6995,
+        "balanced_accuracy": 0.7369,
+        "precision": 0.2885,
+        "recall": 0.7888,
+        "f1": 0.4225,
+        "roc_auc": 0.8151,
+        "pr_auc": 0.3961
+      }
+    ],
+    "final_test_metrics": {
+      "accuracy": 0.7214,
+      "balanced_accuracy": 0.7541,
+      "precision": 0.3077,
+      "recall": 0.7993,
+      "f1": 0.4443,
+      "roc_auc": 0.8296,
+      "pr_auc": 0.4298
+    },
+    "confusion_matrix": [
+      [
+        23213,
+        9537
+      ],
+      [
+        1064,
+        4238
+      ]
+    ],
+    "top_predictive_features": [
+      "BMI",
+      "General health rating",
+      "High blood pressure",
+      "Age group",
+      "High cholesterol",
+      "Heavy alcohol consumption",
+      "Cholesterol check",
+      "Income level"
+    ]
+  },
+  "conclusions": [
+    "The positive class represents a minority of the sample, so accuracy alone is misleading.",
+    "Observed prevalence increases with age, BMI category, poorer self-rated health, high blood pressure, and difficulty walking.",
+    "The selected model improves substantially over the positive-class PR-AUC baseline, but false positives remain common at the 0.5 threshold.",
+    "Permutation importance identifies predictive signals, not causal or clinical risk factors.",
+    "The model is educational and population-specific; it is not validated for diagnosis or individual medical decisions."
+  ]
+}
